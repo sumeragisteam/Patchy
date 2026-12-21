@@ -137,3 +137,55 @@ Releases build the `release` preset into `build\release` (release gate, packagin
 
 - [Home Screen layout](docs/ui-conventions-menus-start-panel.md); [Recent Files list and thumbnail grid, Open Recent](docs/ui-conventions-menus.md) *(legal)*.
 - [Layers panel](docs/layer-panel.md); [drags to another document, Alt-drag duplicate, layer export](docs/layer-drag-duplicate.md); [New Document](docs/new-document.md); [panel column](docs/right-docks.md), [tab groups](docs/right-docks-reordering.md); [Assets panel](docs/assets-panel.md) *(legal)*; [Options bar](docs/options-bar.md); [zoom and navigation](docs/view-navigation.md), [status-bar zoom and info fields](docs/view-navigation-status-bar.md), [view rotation and coordinate mapping](docs/view-navigation-rotation.md), [Painted Pixel Outline](docs/painted-pixel-outline.md) *(legal)*; [float windows, document activation](docs/float-windows.md); [document tabs, Rename File, Revert](docs/document-tabs.md): a rename never replaces a file and never marks the document saved.
+
+## Fork workflow (sumeragisteam/Patchy)
+
+This fork is developed by sumeragi with AI agents. Where this section
+conflicts with the upstream rules above that are specific to Seth's own
+checkout (push permission, GitHub posting identity, the Windows opt-dev
+handoff), this section wins in this fork. All engineering, testing,
+localization, documentation, and compatibility rules above still apply.
+
+- **bots01 (Muse, implementation):** analyzes code, implements changes
+  on a `feature/<name>` branch, runs the scoped tests, opens a pull
+  request, and writes a separate self-review pass over its own diff in
+  the PR (findings marked blocking or optional). Never pushes to `main`
+  directly and never merges its own PR.
+- **bots02 (free Codex, review):** reviews independently via file
+  handoff on sumeragi's PC. bots01 writes the review request (repo URL,
+  branch, target commit, scope) to `Documents/bots-review-request.md`;
+  sumeragi signals Codex to read it; Codex writes findings to
+  `Documents/bots-review-result.md` and does not change code. Keep
+  security-evaluation wording out of the request or Codex refuses the
+  review. No findings is not an approval.
+- **CI (GitHub Actions):** builds and tests the core on Linux
+  (`.github/workflows/core-ci.yml`). A green CI run is the build
+  evidence; bots01 may not claim a build or test passed without it or an
+  actual local run.
+- **Known CI failure:** `floating_selection_fast_paths_match_reference`
+  fails on the unmodified upstream code (as of 2026-12-21), so CI is red
+  until it is fixed or excluded. A PR may still merge with red CI only
+  when all of these hold: the build itself succeeded; the set of failing
+  tests is exactly the documented known failures, with no new failures;
+  the PR body names the known failure and links the CI run; and sumeragi
+  explicitly accepts merging with that failure. Any other CI failure
+  blocks merging.
+- **sumeragi (owner):** final check, including real-device testing, and
+  merge to `main`. High-risk changes (auth, data deletion or migration,
+  new dependencies, LICENSE or NOTICE-THIRD-PARTY.md, CI or release
+  configuration, large diffs) always need sumeragi's explicit approval;
+  no auto-merge until that is explicitly enabled in this fork.
+
+### Code Review Rules
+
+- Review the diff itself, not the PR description's claims.
+- Prioritize: spec mismatches, regressions, security (input validation,
+  secrets, unsafe file handling), PSD/PSB compatibility, data loss,
+  missing tests for changed behavior.
+- License checks: `LICENSE`, copyright notices, and
+  `NOTICE-THIRD-PARTY.md` must be preserved; flag new dependencies and
+  their licenses. An approved license-file change must say what changed
+  and who approved it in the PR.
+- Mark each finding as blocking or optional. Merge readiness is green
+  CI (or red CI meeting every known-failure condition above) plus risk
+  category plus bots02 review plus sumeragi's final check.
