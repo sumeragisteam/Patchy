@@ -12,12 +12,17 @@
 
 - [ ] ビルド: ``
 - [ ] テスト: ``
-- [ ] CI (Core CI): 
+- [ ] CI (Core CI): （成功 / 失敗の場合は失敗したテスト名とCI実行リンク）
+- [ ] 既知の失敗（`floating_selection_fast_paths_match_reference`）以外に
+      新しい失敗がない。既知の失敗のままマージする場合は、sumeragiの
+      明示的な了承をこのPRに記録する
 - [ ] UI変更の場合、スクリーンショット添付
 
 ## ライセンスへの影響
 
 - [ ] `LICENSE` / 著作権表示 / `NOTICE-THIRD-PARTY.md` を削除・改変していない
+- [ ] 上記を変更した場合は、変更内容と承認者をここに書く:
+      （変更内容 / 承認者。変更なしなら「なし」）
 - [ ] 追加・更新した依存とそのライセンス: （なし / 名前・バージョン・ライセンス）
 
 ## リスク区分
@@ -28,4 +33,8 @@
 
 ## レビュー依頼
 
-<!-- Codex 自動レビューが有効なら不要。手動なら PR コメントで @codex review -->
+<!-- bots02（無料Codex）はファイル経由: bots01が
+     Documents/bots-review-request.md に依頼を書き、sumeragiがCodexに
+     合図を送る。指摘は bots-review-result.md で受け取り、対応結果を
+     このPRに記録する。「指摘なし」は承認ではない -->
+- [ ] bots02レビュー結果: （blocking / optional の件数と対応）

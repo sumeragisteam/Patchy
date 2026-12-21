@@ -140,27 +140,41 @@ Releases build the `release` preset into `build\release` (release gate, packagin
 
 ## Fork workflow (sumeragisteam/Patchy)
 
-This fork is developed by sumeragi with two AI agents. Where this section
+This fork is developed by sumeragi with AI agents. Where this section
 conflicts with the upstream rules above that are specific to Seth's own
 checkout (push permission, GitHub posting identity, the Windows opt-dev
 handoff), this section wins in this fork. All engineering, testing,
 localization, documentation, and compatibility rules above still apply.
 
-- **bots01 (Muse, implementer):** analyzes code, implements changes on a
-  `feature/<name>` branch, runs the scoped tests, and opens a pull request.
-  Never pushes to `main` directly and never merges its own PR.
-- **bots02 (Codex, reviewer):** reviews the PR diff independently and posts
-  findings on the PR. Does not push fixes to the PR branch; fixes go back
-  to bots01 so reviewer and author stay separate.
+- **bots01 (Muse, implementation):** analyzes code, implements changes
+  on a `feature/<name>` branch, runs the scoped tests, opens a pull
+  request, and writes a separate self-review pass over its own diff in
+  the PR (findings marked blocking or optional). Never pushes to `main`
+  directly and never merges its own PR.
+- **bots02 (free Codex, review):** reviews independently via file
+  handoff on sumeragi's PC. bots01 writes the review request (repo URL,
+  branch, target commit, scope) to `Documents/bots-review-request.md`;
+  sumeragi signals Codex to read it; Codex writes findings to
+  `Documents/bots-review-result.md` and does not change code. Keep
+  security-evaluation wording out of the request or Codex refuses the
+  review. No findings is not an approval.
 - **CI (GitHub Actions):** builds and tests the core on Linux
-  (`.github/workflows/core-ci.yml`). A green CI run is the build evidence;
-  neither agent may claim a build or test passed without it or an actual
-  local run.
-- **sumeragi (owner):** final check and merge. High-risk changes (auth,
-  data deletion or migration, new dependencies, LICENSE or
-  NOTICE-THIRD-PARTY.md, CI or release configuration, large diffs) always
-  need sumeragi's explicit approval; low-risk PRs may be auto-merged only
-  after that is explicitly enabled in this fork.
+  (`.github/workflows/core-ci.yml`). A green CI run is the build
+  evidence; bots01 may not claim a build or test passed without it or an
+  actual local run.
+- **Known CI failure:** `floating_selection_fast_paths_match_reference`
+  fails on the unmodified upstream code (as of 2026-12-21), so CI is red
+  until it is fixed or excluded. A PR may still merge with red CI only
+  when all of these hold: the build itself succeeded; the set of failing
+  tests is exactly the documented known failures, with no new failures;
+  the PR body names the known failure and links the CI run; and sumeragi
+  explicitly accepts merging with that failure. Any other CI failure
+  blocks merging.
+- **sumeragi (owner):** final check, including real-device testing, and
+  merge to `main`. High-risk changes (auth, data deletion or migration,
+  new dependencies, LICENSE or NOTICE-THIRD-PARTY.md, CI or release
+  configuration, large diffs) always need sumeragi's explicit approval;
+  no auto-merge until that is explicitly enabled in this fork.
 
 ### Code Review Rules
 
@@ -170,7 +184,8 @@ localization, documentation, and compatibility rules above still apply.
   missing tests for changed behavior.
 - License checks: `LICENSE`, copyright notices, and
   `NOTICE-THIRD-PARTY.md` must be preserved; flag new dependencies and
-  their licenses.
-- Mark each finding as blocking or optional. No findings is not an
-  approval; merge readiness is CI success plus risk category plus
-  sumeragi's final check.
+  their licenses. An approved license-file change must say what changed
+  and who approved it in the PR.
+- Mark each finding as blocking or optional. Merge readiness is green
+  CI (or red CI meeting every known-failure condition above) plus risk
+  category plus bots02 review plus sumeragi's final check.
