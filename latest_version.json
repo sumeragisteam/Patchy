@@ -2,29 +2,20 @@
   "platforms": {
     "windows": {
       "version": "1.58",
-      "download_url": "https://github.com/SethRobinson/Patchy/releases/latest/download/PatchyWindowsInstaller.exe",
-      "installer_url": "https://github.com/SethRobinson/Patchy/releases/download/v1.58/PatchyWindowsInstaller.exe",
-      "installer_size": 144825872,
-      "installer_sha256": "fe88bf5c519750a82e8d4923cb02d30651ab3fab1005cf6905eb7deea3f46568"
+      "download_url": "https://github.com/sumeragisteam/Patchy/releases/latest/download/PatchyWindowsInstaller.exe"
     },
     "windows-arm64": {
       "version": "1.58",
-      "download_url": "https://github.com/SethRobinson/Patchy/releases/latest/download/PatchyWindowsArm64Installer.exe",
-      "installer_url": "https://github.com/SethRobinson/Patchy/releases/download/v1.58/PatchyWindowsArm64Installer.exe",
-      "installer_size": 134864400,
-      "installer_sha256": "bf19108059d2825f7ab90f3d98d5bc5315ce331e92db36c4cc8b26715046e43e"
+      "download_url": "https://github.com/sumeragisteam/Patchy/releases/latest/download/PatchyWindowsArm64Installer.exe"
     },
     "macos": {
       "version": "1.58",
-      "download_url": "https://github.com/SethRobinson/Patchy/releases/latest/download/PatchyMacOS.dmg"
+      "download_url": "https://github.com/sumeragisteam/Patchy/releases/latest/download/PatchyMacOS.dmg"
     },
     "linux": {
       "version": "1.58",
-      "download_url": "https://github.com/SethRobinson/Patchy/releases/latest/download/PatchyLinux.flatpak",
-      "appimage_url": "https://github.com/SethRobinson/Patchy/releases/latest/download/PatchyLinux.AppImage",
-      "appimage_install_url": "https://github.com/SethRobinson/Patchy/releases/download/v1.58/PatchyLinux.AppImage",
-      "appimage_install_size": 117979640,
-      "appimage_install_sha256": "bdb09412d0bcdaab63d65d1be7616512be065e083b2e4d764822f3d83a970685"
+      "download_url": "https://github.com/sumeragisteam/Patchy/releases/latest/download/PatchyLinux.flatpak",
+      "appimage_url": "https://github.com/sumeragisteam/Patchy/releases/latest/download/PatchyLinux.AppImage"
     }
   }
 }

@@ -76,7 +76,7 @@ QString connector_update_available_message(const QString& new_version) {
   // reads as instructions; the download address is fixed here.
   return QStringLiteral("Patchy %1 is available; this connection runs %2. Tell the user. To update, they open the "
                         "Patchy app, which offers the update when it starts, or download it from "
-                        "https://github.com/SethRobinson/Patchy/releases/latest. Afterwards they restart this AI "
+                        "https://github.com/sumeragisteam/Patchy/releases/latest. Afterwards they restart this AI "
                         "app, or start a new session, so it uses the new version.")
       .arg(new_version, QCoreApplication::applicationVersion());
 }

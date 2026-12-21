@@ -44,11 +44,11 @@ struct UpdateInfo {
 // The GitHub latest-release permalink of the AppImage (a stable asset name, like
 // PatchyLinux.flatpak; docs/release-process-github.md).
 inline constexpr char kAppImageDownloadUrl[] =
-    "https://github.com/SethRobinson/Patchy/releases/latest/download/PatchyLinux.AppImage";
+    "https://github.com/sumeragisteam/Patchy/releases/latest/download/PatchyLinux.AppImage";
 // An AppImage has no publisher signature to check (the Windows installer's second guard),
 // so the file it installs must also come from this repository's GitHub releases: a manifest
 // edit alone cannot point it at another host.
-inline constexpr char kAppImageReleaseDownloadPrefix[] = "https://github.com/SethRobinson/Patchy/releases/download/";
+inline constexpr char kAppImageReleaseDownloadPrefix[] = "https://github.com/sumeragisteam/Patchy/releases/download/";
 
 [[nodiscard]] bool update_has_appimage_install(const UpdateInfo& update);
 
@@ -146,9 +146,9 @@ inline constexpr int kReleaseNotesTimeoutMs = 6000;
 inline constexpr qint64 kReleaseNotesMaxBytes = qint64{1024} * 1024;
 // The notes file, relative to the folder of latest_version.json. Permanent.
 inline constexpr char kReleaseNotesFilePath[] = "packaging/update_info.json";
-inline constexpr char kAllReleaseNotesUrl[] = "https://github.com/SethRobinson/Patchy/releases";
+inline constexpr char kAllReleaseNotesUrl[] = "https://github.com/sumeragisteam/Patchy/releases";
 // Relative links inside the notes resolve against the repository's files on GitHub.
-inline constexpr char kReleaseNotesLinkBaseUrl[] = "https://github.com/SethRobinson/Patchy/blob/main/";
+inline constexpr char kReleaseNotesLinkBaseUrl[] = "https://github.com/sumeragisteam/Patchy/blob/main/";
 
 // The usable releases in an update_info.json body, in file order, the first of a repeated
 // version only. `language` is the UI language ("pt_BR", "pt-BR", "de"): each release takes its

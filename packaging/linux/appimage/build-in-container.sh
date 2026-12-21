@@ -223,7 +223,7 @@ rm -rf "${ROOT:?}/build/appimage-out"
 mkdir -p "$STAGE" "$ROOT/build/package"
 (cd "$STAGE" && ARCH=x86_64 VERSION="$VERSION" "$TOOLS/appimagetool-x86_64.AppImage" --no-appstream \
   --runtime-file "$TOOLS/runtime-x86_64" \
-  -u "gh-releases-zsync|SethRobinson|Patchy|latest|PatchyLinux.AppImage.zsync" \
+  -u "gh-releases-zsync|sumeragisteam|Patchy|latest|PatchyLinux.AppImage.zsync" \
   "$APPDIR" PatchyLinux.AppImage)
 [ -s "$STAGE/PatchyLinux.AppImage" ] && [ -s "$STAGE/PatchyLinux.AppImage.zsync" ] \
   || { echo "ERROR: appimagetool did not write the AppImage and its zsync file" >&2; exit 1; }
