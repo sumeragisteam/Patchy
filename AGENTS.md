@@ -137,3 +137,40 @@ Releases build the `release` preset into `build\release` (release gate, packagin
 
 - [Home Screen layout](docs/ui-conventions-menus-start-panel.md); [Recent Files list and thumbnail grid, Open Recent](docs/ui-conventions-menus.md) *(legal)*.
 - [Layers panel](docs/layer-panel.md); [drags to another document, Alt-drag duplicate, layer export](docs/layer-drag-duplicate.md); [New Document](docs/new-document.md); [panel column](docs/right-docks.md), [tab groups](docs/right-docks-reordering.md); [Assets panel](docs/assets-panel.md) *(legal)*; [Options bar](docs/options-bar.md); [zoom and navigation](docs/view-navigation.md), [status-bar zoom and info fields](docs/view-navigation-status-bar.md), [view rotation and coordinate mapping](docs/view-navigation-rotation.md), [Painted Pixel Outline](docs/painted-pixel-outline.md) *(legal)*; [float windows, document activation](docs/float-windows.md); [document tabs, Rename File, Revert](docs/document-tabs.md): a rename never replaces a file and never marks the document saved.
+
+## Fork workflow (sumeragisteam/Patchy)
+
+This fork is developed by sumeragi with two AI agents. Where this section
+conflicts with the upstream rules above that are specific to Seth's own
+checkout (push permission, GitHub posting identity, the Windows opt-dev
+handoff), this section wins in this fork. All engineering, testing,
+localization, documentation, and compatibility rules above still apply.
+
+- **bots01 (Muse, implementer):** analyzes code, implements changes on a
+  `feature/<name>` branch, runs the scoped tests, and opens a pull request.
+  Never pushes to `main` directly and never merges its own PR.
+- **bots02 (Codex, reviewer):** reviews the PR diff independently and posts
+  findings on the PR. Does not push fixes to the PR branch; fixes go back
+  to bots01 so reviewer and author stay separate.
+- **CI (GitHub Actions):** builds and tests the core on Linux
+  (`.github/workflows/core-ci.yml`). A green CI run is the build evidence;
+  neither agent may claim a build or test passed without it or an actual
+  local run.
+- **sumeragi (owner):** final check and merge. High-risk changes (auth,
+  data deletion or migration, new dependencies, LICENSE or
+  NOTICE-THIRD-PARTY.md, CI or release configuration, large diffs) always
+  need sumeragi's explicit approval; low-risk PRs may be auto-merged only
+  after that is explicitly enabled in this fork.
+
+### Code Review Rules
+
+- Review the diff itself, not the PR description's claims.
+- Prioritize: spec mismatches, regressions, security (input validation,
+  secrets, unsafe file handling), PSD/PSB compatibility, data loss,
+  missing tests for changed behavior.
+- License checks: `LICENSE`, copyright notices, and
+  `NOTICE-THIRD-PARTY.md` must be preserved; flag new dependencies and
+  their licenses.
+- Mark each finding as blocking or optional. No findings is not an
+  approval; merge readiness is CI success plus risk category plus
+  sumeragi's final check.
