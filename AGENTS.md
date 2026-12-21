@@ -146,11 +146,10 @@ checkout (push permission, GitHub posting identity, the Windows opt-dev
 handoff), this section wins in this fork. All engineering, testing,
 localization, documentation, and compatibility rules above still apply.
 
-- **bots01 (Muse, implementation):** analyzes code, implements changes
-  on a `feature/<name>` branch, runs the scoped tests, opens a pull
-  request, and writes a separate self-review pass over its own diff in
-  the PR (findings marked blocking or optional). Never pushes to `main`
-  directly and never merges its own PR.
+- **bots01 (Muse, implementation):** analyzes, implements on a
+  `feature/<name>` branch, runs scoped tests, opens a PR, and writes a
+  self-review of its own diff in the PR (blocking or optional). Never
+  pushes to `main` directly, never merges its own PR.
 - **bots02 (free Codex, review):** reviews independently via file
   handoff on sumeragi's PC. bots01 writes the review request (repo URL,
   branch, target commit, scope) to `Documents/bots-review-request.md`;
@@ -159,22 +158,23 @@ localization, documentation, and compatibility rules above still apply.
   security-evaluation wording out of the request or Codex refuses the
   review. No findings is not an approval.
 - **CI (GitHub Actions):** builds and tests the core on Linux
-  (`.github/workflows/core-ci.yml`). A green CI run is the build
-  evidence; bots01 may not claim a build or test passed without it or an
-  actual local run.
+  (`.github/workflows/core-ci.yml`); a green run is the build evidence.
+  bots01 may not claim a pass without it or an actual local run.
 - **Known CI failure:** `floating_selection_fast_paths_match_reference`
-  fails on the unmodified upstream code (as of 2026-12-21), so CI is red
-  until it is fixed or excluded. A PR may still merge with red CI only
-  when all of these hold: the build itself succeeded; the set of failing
-  tests is exactly the documented known failures, with no new failures;
-  the PR body names the known failure and links the CI run; and sumeragi
-  explicitly accepts merging with that failure. Any other CI failure
-  blocks merging.
+  fails on unmodified upstream code (2026-12-21), so CI is red until
+  fixed or excluded. Merging with red CI needs all of: build succeeded;
+  failing tests exactly the documented known failures; PR body names
+  the failure and links the CI run; sumeragi explicitly accepts merging
+  with it. Any other CI failure blocks merging.
 - **sumeragi (owner):** final check, including real-device testing, and
-  merge to `main`. High-risk changes (auth, data deletion or migration,
-  new dependencies, LICENSE or NOTICE-THIRD-PARTY.md, CI or release
-  configuration, large diffs) always need sumeragi's explicit approval;
-  no auto-merge until that is explicitly enabled in this fork.
+  merge to `main`. That merge is the only approval step: bots01 proceeds
+  autonomously through analysis, implementation, PR, bots02 review, CI
+  and addressing findings, including high-risk changes, since the review,
+  CI and merge gate are the checks. Actions with effects outside a
+  reviewable PR (publishing a release, repository settings or
+  permissions, deleting data or branches, spending money, contacting
+  third parties) still need sumeragi's explicit go-ahead first. No
+  auto-merge until explicitly enabled in this fork.
 
 ### Code Review Rules
 

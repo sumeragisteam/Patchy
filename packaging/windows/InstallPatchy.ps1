@@ -307,7 +307,7 @@ function Set-PatchyLabelText {
 }
 
 # Where the refusal below sends someone who downloaded the wrong installer.
-$PatchyReleasesUrl = "https://github.com/SethRobinson/Patchy/releases/latest"
+$PatchyReleasesUrl = "https://github.com/sumeragisteam/Patchy/releases/latest"
 
 # The processor the payload was built for: build-release.bat writes PatchyArchitecture.txt
 # (x64 or arm64) beside the payload zip. A payload without one is x64, as every package

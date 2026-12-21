@@ -3,6 +3,16 @@
 Read this before touching the update prompt, `latest_version.json`'s installer keys, the
 installer's update mode, or the release announcement step.
 
+Fork note (sumeragisteam/Patchy): this fork's update channel is detached from
+upstream. The default manifest is this fork's own `latest_version.json` on
+`main`, downloads and release notes point at this fork's releases, and the
+AppImage self-install prefix names this fork. Until the fork publishes its
+first release, the manifest carries no pinned installer or AppImage keys, so
+updates are offered as browser downloads only; the first fork release adds
+the pinned keys with that release's size and SHA-256. Flatpak repository,
+Homebrew cask and optional model downloads are not part of this detachment
+yet and still follow upstream.
+
 On Windows, a copy of Patchy that the installer put there can update itself from the update
 prompt: **Update Now** downloads the installer, closes Patchy through the normal save
 prompts, installs into the same folder, and starts Patchy again. The Linux AppImage does

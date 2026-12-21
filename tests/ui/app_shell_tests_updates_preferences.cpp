@@ -2082,7 +2082,7 @@ void update_manifest_parser_handles_supported_cases() {
         QStringLiteral("linux"), QStringLiteral("0.1.0"));
   };
   const auto pinned_release =
-      QStringLiteral("https://github.com/SethRobinson/Patchy/releases/download/v0.2/PatchyLinux.AppImage");
+      QStringLiteral("https://github.com/sumeragisteam/Patchy/releases/download/v0.2/PatchyLinux.AppImage");
   const auto installable = with_appimage_install(pinned_release);
   CHECK(installable.has_value() && patchy::ui::update_has_appimage_install(*installable));
   CHECK(installable.has_value() && installable->appimage_install_url == QUrl(pinned_release));
@@ -2514,7 +2514,7 @@ void connector_update_notice_reports_a_replaced_executable() {
   const auto available = patchy::ui::connector_update_available_message(QStringLiteral("9.9"));
   CHECK(available.contains(QStringLiteral("Patchy 9.9 is available")));
   // The address is fixed in the code: nothing a manifest says reaches the assistant as text.
-  CHECK(available.contains(QStringLiteral("https://github.com/SethRobinson/Patchy/releases/latest")));
+  CHECK(available.contains(QStringLiteral("https://github.com/sumeragisteam/Patchy/releases/latest")));
   CHECK(available.contains(QStringLiteral("open the Patchy app")));
 }
 
@@ -4798,7 +4798,7 @@ void ui_update_release_notes_url_follows_the_manifest() {
     const EnvironmentVariableRestorer restore("PATCHY_UPDATE_MANIFEST_URL");
     qunsetenv("PATCHY_UPDATE_MANIFEST_URL");
     CHECK(patchy::ui::release_notes_url() ==
-          QUrl(QStringLiteral("https://raw.githubusercontent.com/SethRobinson/Patchy/main/packaging/update_info.json")));
+          QUrl(QStringLiteral("https://raw.githubusercontent.com/sumeragisteam/Patchy/main/packaging/update_info.json")));
   }
   const UpdateManifestUrlOverride override(QStringLiteral("http://127.0.0.1:8123/trial/latest_version.json?x=1"));
   CHECK(patchy::ui::release_notes_url() == QUrl(QStringLiteral("http://127.0.0.1:8123/trial/packaging/update_info.json")));
@@ -4946,7 +4946,7 @@ void ui_update_available_dialog_shows_release_notes() {
     CHECK(!notes->openLinks() && !notes->openExternalLinks());
     auto* all_notes = dialog->findChild<QLabel*>(QStringLiteral("updateAllReleaseNotesLink"));
     CHECK(all_notes != nullptr && all_notes->isVisible() &&
-          all_notes->text().contains(QStringLiteral("https://github.com/SethRobinson/Patchy/releases")) &&
+          all_notes->text().contains(QStringLiteral("https://github.com/sumeragisteam/Patchy/releases")) &&
           all_notes->text().contains(QStringLiteral("All release notes")));
     auto* skip = dialog->findChild<QCheckBox*>(QStringLiteral("updateSkipVersionCheck"));
     CHECK(skip != nullptr && skip->text() == QStringLiteral("Don't ask again about version 9.9") && !skip->isChecked());
@@ -5065,16 +5065,19 @@ void ui_update_available_dialog_capture_with_repository_notes() {
   QFile info_file(QStringLiteral(PATCHY_SOURCE_DIR "/packaging/update_info.json"));
   CHECK(info_file.open(QIODevice::ReadOnly));
   const auto sections = patchy::ui::parse_update_info(info_file.readAll(), QStringLiteral("en"));
-  CHECK(sections.size() >= 5);
-  if (sections.size() < 5) {
+  CHECK(!sections.empty());
+  if (sections.empty()) {
     return;
   }
   const auto latest = sections.front().version;
-  const auto installed = sections[4].version;
+  // The fork's notes file starts with a single entry; an older stand-in version still
+  // exercises the prompt with whatever entries exist.
+  const auto installed = sections.size() >= 5 ? sections[4].version : QStringLiteral("0.0");
   patchy::ui::ReleaseNotesResult result;
   result.selection = patchy::ui::select_release_notes(sections, installed, latest);
   result.loaded = !result.selection.sections.empty();
-  CHECK(result.selection.sections.size() == 4 && !result.selection.more_versions);
+  CHECK(result.selection.sections.size() == (sections.size() < 4 ? sections.size() : std::size_t{4}));
+  CHECK(sections.size() < 5 || !result.selection.more_versions);
 
   patchy::ui::MainWindow window;
   show_window(window);

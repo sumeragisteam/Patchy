@@ -236,7 +236,7 @@ QUrl update_manifest_url() {
   if (!override_url.isEmpty()) {
     return QUrl(override_url);
   }
-  return QUrl(QStringLiteral("https://raw.githubusercontent.com/SethRobinson/Patchy/main/latest_version.json"));
+  return QUrl(QStringLiteral("https://raw.githubusercontent.com/sumeragisteam/Patchy/main/latest_version.json"));
 }
 
 bool update_version_is_newer(const QString& latest_version, const QString& current_version) {
