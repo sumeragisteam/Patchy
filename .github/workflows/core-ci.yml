@@ -1,0 +1,39 @@
+# Fork CI (sumeragisteam/Patchy): Qt-free core build + core tests.
+# The Qt app build needs a local Qt 6.8.3 kit (.deps/Qt/...), so it is not
+# part of CI yet. PATCHY_BUILD_APP=OFF skips the Qt lookup entirely
+# (CMakeLists.txt only searches for Qt when PATCHY_BUILD_APP is ON),
+# and patchy_core_tests is registered with CTest in that configuration.
+name: Core CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core build and tests (Linux, no Qt)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (core only, no Qt)
+        run: >
+          cmake -S . -B build/ci
+          -DCMAKE_BUILD_TYPE=Release
+          -DPATCHY_BUILD_APP=OFF
+          -DPATCHY_BUILD_TESTS=ON
+
+      - name: Build core tests
+        run: cmake --build build/ci --target patchy_core_tests -j
+
+      - name: Run core tests
+        run: ctest --test-dir build/ci -R patchy_core_tests --output-on-failure --timeout 1800
