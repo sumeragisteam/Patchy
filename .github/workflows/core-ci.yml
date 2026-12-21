@@ -33,7 +33,7 @@ jobs:
           -DPATCHY_BUILD_TESTS=ON
 
       - name: Build core tests
-        run: cmake --build build/ci --target patchy_core_tests -j
+        run: cmake --build build/ci --target patchy_core_tests --parallel 2
 
       - name: Run core tests
         run: ctest --test-dir build/ci -R patchy_core_tests --output-on-failure --timeout 1800
