@@ -47,7 +47,7 @@ param(
   [string]$Version,
   [string]$Target,
   [string]$AssetDir,
-  [string]$Repo = 'SethRobinson/Patchy',
+  [string]$Repo = 'sumeragisteam/Patchy',
   [switch]$SkipAppImage,
   [switch]$SkipLinuxArm64,
   [switch]$SkipGeglSources,

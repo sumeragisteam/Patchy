@@ -5077,7 +5077,10 @@ void ui_update_available_dialog_capture_with_repository_notes() {
   result.selection = patchy::ui::select_release_notes(sections, installed, latest);
   result.loaded = !result.selection.sections.empty();
   CHECK(result.selection.sections.size() == (sections.size() < 4 ? sections.size() : std::size_t{4}));
-  CHECK(sections.size() < 5 || !result.selection.more_versions);
+  // With five or more entries the stand-in installed version is in the file, so
+  // nothing is left out. With fewer, installed is "0.0" and the file does not
+  // reach back to it, so the selection must say more versions exist.
+  CHECK(result.selection.more_versions == (sections.size() < 5));
 
   patchy::ui::MainWindow window;
   show_window(window);

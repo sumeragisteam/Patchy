@@ -14,8 +14,9 @@
 - [ ] テスト: ``
 - [ ] CI (Core CI): （成功 / 失敗の場合は失敗したテスト名とCI実行リンク）
 - [ ] 既知の失敗（`floating_selection_fast_paths_match_reference`）以外に
-      新しい失敗がない。既知の失敗のままマージする場合は、sumeragiの
-      明示的な了承をこのPRに記録する
+      新しい失敗がない。既知の失敗のままマージする場合は、チャットでの
+      sumeragiの明示的な了承とマージ指示をもって了承とする（このPRへの
+      別途記録は不要）
 - [ ] UI変更の場合、スクリーンショット添付
 
 ## ライセンスへの影響
@@ -33,8 +34,16 @@
 
 ## レビュー依頼
 
-<!-- bots02（無料Codex）はファイル経由: bots01が
-     Documents/bots-review-request.md に依頼を書き、sumeragiがCodexに
-     合図を送る。指摘は bots-review-result.md で受け取り、対応結果を
-     このPRに記録する。「指摘なし」は承認ではない -->
-- [ ] bots02レビュー結果: （blocking / optional の件数と対応）
+<!-- bots02（2つ目のClaude、常駐レビュアー）への依頼ブロック。
+     bots01の設計理由・自己レビューはここに書かない（ブラインド
+     レビューのため。自己レビューは結果が返った後に追記する）。
+     「指摘なし」は承認ではない。
+     bots03（無料Codex）は重要PRのみ、ファイル経由で別途依頼する -->
+
+- 依頼ID: （例: pr3-<対象コミット短縮>-r1）
+- 対象コミット:
+- 要件:
+- レビュー範囲:
+- 既知失敗の扱い: `floating_selection_fast_paths_match_reference` は既存問題として除外
+
+- [ ] bots02レビュー結果: （blocking / optional の件数と対応、実際に確認した範囲）

@@ -58,7 +58,7 @@ image build so it needs no upstream download, still checked against its pinned S
    for "runs on 22.04"; never relax it to make a build pass.
 5. appimagetool packs onto the static type2 runtime (no libfuse2 needed, which 24.04+ lacks
    by default) with update information
-   `gh-releases-zsync|SethRobinson|Patchy|latest|PatchyLinux.AppImage.zsync`. The zsync file
+   `gh-releases-zsync|sumeragisteam|Patchy|latest|PatchyLinux.AppImage.zsync`. The zsync file
    records the AppImage's file name, so both are packed under their published names and
    only then renamed to `build/package/Patchy-<version>-x86_64.AppImage(.zsync)`.
 6. Smoke checks inside the container (extracted run) and again on the host through a real
