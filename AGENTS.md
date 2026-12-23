@@ -81,13 +81,7 @@ Releases build the `release` preset into `build\release` (release gate, packagin
 
 ## Cross-cutting implementation rules
 
-- Runtime assets are shared copy-once CMake targets that executables join through the `patchy_copy_*` helpers; never add per-target POST_BUILD copies into the shared output folder ([code-organization.md](docs/code-organization.md)).
-- Session data must outlive canvas event delivery: preserve MainWindow's canvas-detach and session-close destruction orders; references into `SmartObjectStore` do not survive `add_embedded` ([code-organization.md](docs/code-organization.md)).
-- Every submenu action under the menubar gets `QAction::NoRole`: a submenu merged into the macOS app menu crashes (issue 29; [platform.md](docs/platform.md)).
-- Read modifier state folded from the current event, not `QApplication::keyboardModifiers()` ([ui-conventions.md](docs/ui-conventions.md)). New non-modal dialogs use `run_non_modal_dialog`; closing-sensitive dialogs funnel through `done()` ([ui-conventions-dialogs.md](docs/ui-conventions-dialogs.md)).
-- Never rely on a destructor for anything the user could lose: the bounded post-`app.exec()` worker wait can end the process without them. Startup, quit, host lookups, Qt's automatic quit: [code-organization.md](docs/code-organization.md#app-lifecycle-startup-and-quit).
-- A drag whose move does more than move an overlay must coalesce its moves (Wayland sends each motion): `coalescing_drag_active` (canvas) or `coalesce_widget_drag_moves` (widgets), every point kept if it needs its path, a queued-moves test ([rule](docs/interactive-previews-drag-coalescing.md#rule-for-new-drags)).
-- Bash heredocs rewrite backslash escapes (write a file and run it); Windows Python text mode writes CRLF (use `newline=''`).
+Before implementation work, read [cross-cutting-rules.md](docs/cross-cutting-rules.md) in full; its rules apply as if here.
 
 ## Routing index
 
@@ -101,6 +95,7 @@ Releases build the `release` preset into `build\release` (release gate, packagin
 - [Platform-guarded code, macOS/Linux](docs/platform.md); [Wayland](docs/wayland.md); [WebAssembly](docs/wasm.md) (wasm-core preset, emsdk), [memory, telemetry](docs/wasm-memory.md), [files, threads](docs/wasm-files-threads.md), [input, focus, hotkeys](docs/wasm-input.md).
 - [Code organization and refactors](docs/code-organization.md), [refactor backlog](docs/refactor-backlog.md).
 - [UI conventions](docs/ui-conventions.md), [theme files](docs/theme-files.md), [bundled themes](docs/bundled-themes.md) and [localization](docs/localization.md). Update the [theme authoring guide](docs/making-themes.md) with theme format changes. [Hotkey files and shortcut sets](docs/hotkey-sets.md) *(legal)*: sets are Patchy's own tables from published manuals only.
+- [Fork workflow](docs/fork-workflow.md); [cross-cutting rules](docs/cross-cutting-rules.md).
 - [Contributor PR review](docs/pr-review.md); [update prompt, one-click and installer updates](docs/auto-update.md).
 - [Performance](docs/performance.md), [stress harness](docs/stress-test.md), [Move drag previews](docs/interactive-previews.md) *(legal)*, [cold startup and permanent phase names](docs/startup-performance.md), [Testy benchmark](docs/testy.md).
 - [OpenAI Image Tools](docs/openai-images.md) *(legal)*: built in, the user's own key; results are plain layers.
@@ -140,54 +135,4 @@ Releases build the `release` preset into `build\release` (release gate, packagin
 
 ## Fork workflow (sumeragisteam/Patchy)
 
-This fork is developed by sumeragi with AI agents. Where this section
-conflicts with upstream rules specific to Seth's checkout (push
-permission, GitHub identity, the Windows opt-dev handoff), this section
-wins. Other rules above still apply.
-
-- **bots01 (Muse, implementation):** analyzes, implements on a
-  `feature/<name>` branch, runs scoped tests, and opens a PR with a
-  review-request block (request ID, target commit, requirements,
-  scope). Self-review goes in only after bots02's result returns.
-  Never pushes to `main` directly, never merges its own PR.
-- **bots02 (second Muse, review):** connected to bots01 and
-  GitHub. It reviews the target commit blind (requirements,
-  diff and code only), builds/tests where it can, and reports
-  blocking/optional findings with the scope it actually checked. It
-  does not change code. No findings is not an approval.
-- **bots03 (free Codex, cross-check):** for important PRs only, via file handoff
-  on sumeragi's PC (`Documents/bots-review-request.md` / `bots-review-result.md`),
-  started by sumeragi's signal. No security-evaluation wording in its
-  request, or Codex refuses.
-- **CI (GitHub Actions):** builds and tests the core on Linux
-  (`.github/workflows/core-ci.yml`); a green run is the build evidence.
-  bots01 may not claim a pass without it or an actual local run.
-- **Known CI failure:** `floating_selection_fast_paths_match_reference`
-  fails on unmodified upstream code (2026-12-21), so CI is red until
-  fixed or excluded. Merging with red CI needs all of: build succeeded;
-  failing tests exactly the documented known failures; sumeragi
-  explicitly accepts merging with it. Chat acceptance plus the merge
-  instruction substitutes for recording it in the PR body (the CI run
-  link still goes in the PR's test section). Any other CI failure
-  blocks merging.
-- **sumeragi (owner):** final check, including real-device testing, and
-  merge to `main`. That merge is the only approval step: bots01 proceeds
-  autonomously through analysis, implementation, PR, review, CI and
-  addressing findings, including high-risk changes. Actions with
-  effects outside a reviewable PR (publishing a release, repository
-  settings, deleting data or branches, spending money, contacting
-  third parties) still need sumeragi's explicit go-ahead. No
-  auto-merge until explicitly enabled in this fork.
-
-### Code Review Rules
-
-- Review the diff, not the PR description's claims.
-- Prioritize: spec mismatches, regressions, security, PSD/PSB
-  compatibility, data loss, missing tests for changed behavior.
-- License checks: `LICENSE`, copyright notices, and
-  `NOTICE-THIRD-PARTY.md` must be preserved; flag new dependencies and
-  their licenses. An approved license change names what changed and
-  who approved it in the PR.
-- Mark each finding blocking or optional. Merge readiness: green CI
-  (or red CI meeting the known-failure conditions), risk category,
-  bots02 review, sumeragi's final check.
+Before any fork PR, review, CI or merge work, read [fork-workflow.md](docs/fork-workflow.md) in full. Where it conflicts with upstream rules specific to Seth's checkout above (push permission, GitHub identity, Windows opt-dev handoff), it wins; other rules above still apply.
