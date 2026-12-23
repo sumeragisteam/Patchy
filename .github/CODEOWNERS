@@ -5,3 +5,5 @@
 /.github/workflows/ @sumeragisteam
 /AGENTS.md @sumeragisteam
 /CMakePresets.json @sumeragisteam
+/docs/fork-workflow.md @sumeragisteam
+/docs/cross-cutting-rules.md @sumeragisteam
